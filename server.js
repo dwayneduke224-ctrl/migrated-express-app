@@ -1,16 +1,12 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+ 
+
+let tasks = ['Learn Node.js','Build a server','Feel the pain of manual parsing'];
 
 const app = express();
 const PORT = 3000;
-
-// Default tasks
-let tasks = [
-    'Learn Node.js',
-    'Build a server',
-    'Feel the pain of manual parsing'
-];
 
 // Middleware
 app.use(express.json());
@@ -27,26 +23,18 @@ app.post('/api/tasks', (req, res) => {
     const newTask = req.body.task;
 
     if (!newTask) {
-        return res.status(400).json({
-            error: 'Task is required'
-        });
+        return res.status(400).json({error: 'Task is required' });
     }
 
     tasks.push(newTask);
-
     console.log(`New task added: ${newTask}`);
 
-    res.status(201).json({
-        message: 'Task created',
-        task: newTask
-    });
+    res.status(201).json({ message: 'Task created', task: newTask});
 });
 
 // 404 handler
-app.use((req, res) => {
-    res.status(404).json({
-        error: 'Route not found'
-    });
+app.use((req, res) => { 
+    res.status(404).json({ error: 'Route not found' });
 });
 
 // Start server
